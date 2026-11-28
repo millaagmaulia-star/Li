@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">rspLive tiktok</string>
+    <string name="app_subtitle">Real-Time Audio Mixer &amp; DSP Processor</string>
+
+    <string name="notification_channel_id">rsplive_audio_engine_channel</string>
+    <string name="notification_channel_name">rspLive tiktok Audio Engine</string>
+    <string name="notification_title">rspLive tiktok - Audio Engine Aktif</string>
+    <string name="notification_body_usb">Routing Stereo 48kHz aktif ke Soundcard USB</string>
+    <string name="notification_body_internal">Engine DSP 48kHz berjalan di latar belakang</string>
+    <string name="notification_action_stop">Hentikan</string>
+
+    <string name="status_usb_connected">USB OTG F999 Terhubung • 48kHz Stereo</string>
+    <string name="status_usb_disconnected">USB OTG Belum Terhubung • Mode Perangkat</string>
+    <string name="status_engine_active">LIVE ENGINE AKTIF</string>
+    <string name="status_engine_idle">STANDBY</string>
+    <string name="status_capture_active">Karaoke Internal Capture: Aktif</string>
+    <string name="status_capture_inactive">Karaoke Internal Capture: Mic Only</string>
+
+    <string name="section_meters">MONITOR SINYAL REAL-TIME</string>
+    <string name="section_mixer">MIXER &amp; GAIN STAGING</string>
+    <string name="section_presets">PRESET DSP KARAOKE LIVE</string>
+    <string name="section_effects">RANTAI EFEK DSP (32-BIT FLOAT)</string>
+
+    <string name="label_vocal_gain">Vocal Gain</string>
+    <string name="label_music_gain">Karaoke Music</string>
+    <string name="label_master_out">Master Out</string>
+
+    <string name="effect_noise_gate">Noise Gate</string>
+    <string name="effect_compressor">Compressor</string>
+    <string name="effect_stereo_widener">Stereo Widener</string>
+    <string name="effect_eq">EQ</string>
+    <string name="effect_reverb">Reverb</string>
+    <string name="effect_auto_ducking">Auto-Ducking (-2.5dB)</string>
+
+    <string name="btn_start_engine">START LIVE ENGINE (BACKGROUND)</string>
+    <string name="btn_stop_engine">STOP ENGINE</string>
+
+    <string name="preset_pop_ballad">Live Pop &amp; Ballad</string>
+    <string name="preset_rock_dangdut">Power &amp; Rock/Dangdut</string>
+    <string name="preset_podcast">Podcast / Ngobrol</string>
+    <string name="preset_karaoke_hall">Karaoke Hall</string>
+
+    <string name="permission_audio_required">Izin mikrofon diperlukan untuk menangkap audio vokal dari Soundcard USB F999.</string>
+    <string name="ducking_badge">SIDECHAIN DUCK -2.5dB</string>
+</resources>

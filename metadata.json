@@ -1,0 +1,6 @@
+{
+  "name": "rspLive tiktok",
+  "description": "Real-time Android Audio Mixer & C++ Oboe DSP Processor for Live Karaoke TikTok with USB OTG Soundcard (F999) routing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
