@@ -40,6 +40,7 @@ jobs:
               -keyalg RSA -keysize 2048 -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
           fi
+          cp -f ~/.android/debug.keystore ./debug.keystore
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -50,6 +51,7 @@ jobs:
           if [ -n "$GRADLEW_PATH" ]; then
             PROJECT_DIR=$(dirname "$GRADLEW_PATH")
             echo "Menemukan gradlew di: $PROJECT_DIR"
+            cp -f ~/.android/debug.keystore "$PROJECT_DIR/debug.keystore"
             cd "$PROJECT_DIR"
             chmod +x gradlew
             ./gradlew assembleDebug
@@ -58,6 +60,7 @@ jobs:
             if [ -n "$GRADLE_FILE" ]; then
               PROJECT_DIR=$(dirname "$GRADLE_FILE")
               echo "Menemukan proyek Gradle di: $PROJECT_DIR"
+              cp -f ~/.android/debug.keystore "$PROJECT_DIR/debug.keystore"
               cd "$PROJECT_DIR"
               gradle assembleDebug
             else
