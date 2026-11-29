@@ -46,11 +46,29 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          GRADLEW_PATH=$(find . -maxdepth 3 -name "gradlew" | head -n 1)
+          if [ -n "$GRADLEW_PATH" ]; then
+            PROJECT_DIR=$(dirname "$GRADLEW_PATH")
+            echo "Menemukan gradlew di: $PROJECT_DIR"
+            cd "$PROJECT_DIR"
+            chmod +x gradlew
+            ./gradlew assembleDebug
+          else
+            GRADLE_FILE=$(find . -maxdepth 3 -name "settings.gradle*" -o -name "build.gradle" | head -n 1)
+            if [ -n "$GRADLE_FILE" ]; then
+              PROJECT_DIR=$(dirname "$GRADLE_FILE")
+              echo "Menemukan proyek Gradle di: $PROJECT_DIR"
+              cd "$PROJECT_DIR"
+              gradle assembleDebug
+            else
+              echo "Error: Tidak ditemukan proyek Android/Gradle di repositori ini."
+              ls -la
+              exit 1
+            fi
+          fi
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: "**/build/outputs/apk/debug/*.apk"
